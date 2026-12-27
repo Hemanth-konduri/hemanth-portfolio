@@ -58,6 +58,7 @@ h1 span i{display:block;font-style:normal}
 [href="#project-turno"],[data-project="turno"]{--paper:#cedff8;--ink:#122f56}
 [href="#project-qbowl"],[data-project="qbowl"]{--paper:#ffdab9;--ink:#572914}
 [href="#project-breev"],[data-project="breev"]{--paper:#c5ebe0;--ink:#123e38}
+[href="#project-hr-portal"],[data-project="hr-portal"]{--paper:#ffedb5;--ink:#493306}
 [href="#project-awwwards"],[data-project="awwwards"]{--paper:#dcd4f9;--ink:#302358}
 [href="#project-expense"],[data-project="expense"]{--paper:#e2edbf;--ink:#33410e}
 [href="#project-folio"],[data-project="folio"]{--paper:#f5d4da;--ink:#512637}
@@ -133,6 +134,7 @@ section{padding:clamp(4rem,12vh,9rem) clamp(1.25rem,3vw,2.5rem)}
 .card:nth-child(3){grid-column:2/6}
 .card:nth-child(4){grid-column:7/13;margin-top:clamp(0rem,6vw,5rem)}
 .card:nth-child(5){grid-column:1/6}
+.card:nth-child(7){grid-column:2/9}
 .card:nth-child(6){grid-column:7/12;margin-top:clamp(0rem,10vw,8rem)}
 .card .ph{width:100%;aspect-ratio:auto;padding:8%;background:var(--frame,var(--paper))}
 .card h2{font-weight:500;font-size:1.4rem;letter-spacing:-.03em;margin-top:1rem;line-height:1.15}
