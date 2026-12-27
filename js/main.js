@@ -135,6 +135,64 @@
   addEventListener('scroll', syncNavOnScroll, { passive: true });
   syncNavOnScroll();
 
+  // Auto-copy email and mobile number on click (+ keep mailto/mobile dial behavior)
+  var toast = document.createElement('div');
+  toast.className = 'copy-toast mono';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove('is-shown');
+    }, 2200);
+  }
+
+  function copyFallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, label){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('copied ' + label);
+      }, function(){
+        copyFallback(text);
+        showToast('copied ' + label);
+      });
+    } else {
+      copyFallback(text);
+      showToast('copied ' + label);
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var link = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"], a[href^="tel:"]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      var email = href.slice(7).split('?')[0];
+      copyText(email, email);
+    } else if (href.indexOf('tel:') === 0) {
+      var phone = href.slice(4);
+      var display = (link.textContent || phone).trim();
+      copyText(phone, display);
+      if (!matchMedia('(pointer: coarse)').matches) e.preventDefault();
+    }
+  });
+
   if (reduce || !window.gsap || !window.Lenis) return;
 
 
