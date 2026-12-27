@@ -185,6 +185,10 @@
     if (href.indexOf('mailto:') === 0) {
       var email = href.slice(7).split('?')[0];
       copyText(email, email);
+      if (!matchMedia('(pointer: coarse)').matches && navigator.onLine !== false) {
+        e.preventDefault();
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email), '_blank', 'noopener');
+      }
     } else if (href.indexOf('tel:') === 0) {
       var phone = href.slice(4);
       var display = (link.textContent || phone).trim();
